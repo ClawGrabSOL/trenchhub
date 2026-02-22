@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrenchHub - Code in the Trenches</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <img src="logo.png" alt="TrenchHub" class="logo-img">
+                <span>TrenchHub</span>
+            </a>
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" placeholder="Search repos, wallets, or code...">
+                <span class="search-shortcut">/</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="#" class="nav-link" onclick="showPage('explore')">Explore</a>
+            <a href="#" class="nav-link" onclick="showPage('trending')">Trending</a>
+            <div class="nav-actions" id="nav-logged-out">
+                <button class="btn btn-secondary" onclick="showModal('login')">Sign in</button>
+                <button class="btn btn-primary" onclick="showModal('signup')">Sign up</button>
+            </div>
+            <div class="nav-actions hidden" id="nav-logged-in">
+                <button class="btn btn-primary" onclick="showModal('new-repo')">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                    New
+                </button>
+                <div class="user-menu" onclick="toggleUserMenu()">
+                    <div class="avatar">
+                        <span id="user-avatar-letter">T</span>
+                    </div>
+                    <div class="user-dropdown hidden" id="user-dropdown">
+                        <div class="dropdown-header">
+                            <span>Signed in as</span>
+                            <strong id="dropdown-username">trenchoor</strong>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="showPage('profile')">Your profile</a>
+                        <a href="#" onclick="showPage('repos')">Your repositories</a>
+                        <a href="#" onclick="showPage('settings')">Settings</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="logout()">Sign out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <main class="page active" id="page-home">
+        <section class="hero">
+            <div class="hero-glow"></div>
+            <h1>Code in the <span class="highlight">Trenches</span></h1>
+            <p>The home for onchain developers. Every repo, every commit, verified with your Solana wallet.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-lg" onclick="showModal('signup')">Start building</button>
+                <button class="btn btn-secondary btn-lg" onclick="showPage('explore')">Explore repos</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">1</span>
+                    <span class="stat-label">Repository</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">1,247</span>
+                    <span class="stat-label">Stars</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">◎</span>
+                    <span class="stat-label">Solana Native</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured">
+            <h2>Featured Repository</h2>
+            <div class="repo-grid">
+                <div class="repo-card" onclick="showPage('repo-trenchhub')">
+                    <div class="repo-header">
+                        <span class="repo-owner">TrenchHub</span>
+                        <span class="repo-separator">/</span>
+                        <span class="repo-name">$TrenchHub</span>
+                    </div>
+                    <p class="repo-desc">The official TrenchHub repository - Code in the trenches 🪖</p>
+                    <div class="repo-meta">
+                        <span class="repo-lang"><span class="lang-dot typescript"></span>TypeScript</span>
+                        <span class="repo-stars">⭐ 1,247</span>
+                        <span class="repo-wallet" title="Linked wallet">◎ 8FTJ...wkb</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Repo Detail Page -->
+    <main class="page" id="page-repo-trenchhub">
+        <div class="repo-detail">
+            <div class="repo-detail-header">
+                <div class="repo-detail-title">
+                    <img src="logo.png" alt="TrenchHub" class="repo-avatar">
+                    <div>
+                        <h1><a href="#" onclick="showPage('home')">TrenchHub</a> / <span>$TrenchHub</span></h1>
+                        <span class="repo-visibility-badge">Public</span>
+                    </div>
+                </div>
+                <div class="repo-detail-actions">
+                    <button class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        Star
+                    </button>
+                    <button class="btn btn-secondary">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z"/></svg>
+                        Fork
+                    </button>
+                </div>
+            </div>
+
+            <div class="repo-wallet-banner">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                </svg>
+                <span class="wallet-label">Linked Solana Wallet:</span>
+                <code class="wallet-address" onclick="copyWallet(this)">8FTJDrnqgHBFw24MRPZyfW6eqxDH8jpra5zYQYLdkwkb</code>
+                <button class="btn-copy" onclick="copyWallet()" title="Copy wallet address">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </button>
+            </div>
+
+            <nav class="repo-tabs">
+                <button class="repo-tab active" data-tab="code">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                    Code
+                </button>
+                <button class="repo-tab" data-tab="issues">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                    Issues <span class="tab-count">0</span>
+                </button>
+                <button class="repo-tab" data-tab="pulls">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm0 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm12-4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM6 9v6M18 9V6a3 3 0 0 0-3-3H9"/></svg>
+                    Pull requests <span class="tab-count">0</span>
+                </button>
+            </nav>
+
+            <div class="repo-content">
+                <div class="repo-info-bar">
+                    <div class="branch-select">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm0 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm12-4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 4a1 1 0 1 1 0-2 1 1 0 0 1 0 2zM6 9v6M18 9V6a3 3 0 0 0-3-3H9"/></svg>
+                        <span>main</span>
+                        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="repo-stats-bar">
+                        <span><strong>2</strong> branches</span>
+                        <span><strong>14</strong> tags</span>
+                    </div>
+                    <div class="repo-actions-bar">
+                        <button class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                            Code
+                            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="file-browser">
+                    <div class="commit-bar">
+                        <img src="logo.png" alt="TrenchHub" class="commit-avatar">
+                        <span class="commit-author">TrenchHub</span>
+                        <span class="commit-message">Initial commit - TrenchHub launch 🚀</span>
+                        <span class="commit-hash">a3f8c2d</span>
+                        <span class="commit-time">2 days ago</span>
+                    </div>
+                    <div class="file-list" id="file-list-root">
+                        <div class="file-item folder" onclick="openFolder('src')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                            <span class="file-name">src</span>
+                            <span class="file-message">Add core functionality</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item folder" onclick="openFolder('contracts')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                            <span class="file-name">contracts</span>
+                            <span class="file-message">Solana program contracts</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item folder" onclick="openFolder('tests')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                            <span class="file-name">tests</span>
+                            <span class="file-message">Add test suite</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item" onclick="viewFile('.gitignore')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                            <span class="file-name">.gitignore</span>
+                            <span class="file-message">Initial commit</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item" onclick="viewFile('LICENSE')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                            <span class="file-name">LICENSE</span>
+                            <span class="file-message">Add MIT license</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item" onclick="viewFile('README.md')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                            <span class="file-name">README.md</span>
+                            <span class="file-message">Update README with docs</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item" onclick="viewFile('package.json')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                            <span class="file-name">package.json</span>
+                            <span class="file-message">Add dependencies</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                        <div class="file-item" onclick="viewFile('tsconfig.json')">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                            <span class="file-name">tsconfig.json</span>
+                            <span class="file-message">TypeScript config</span>
+                            <span class="file-time">2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="readme-section">
+                    <div class="readme-header">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+                        <span>README.md</span>
+                    </div>
+                    <div class="readme-content">
+                        <h1>🪖 $TrenchHub</h1>
+                        <p><strong>Code in the Trenches</strong> — The home for onchain developers.</p>
+                        
+                        <h2>Overview</h2>
+                        <p>TrenchHub is a GitHub-style platform built for the Solana ecosystem. Every repository is linked to a Solana wallet, enabling trustless verification and direct tipping.</p>
+                        
+                        <h2>Features</h2>
+                        <ul>
+                            <li>🔗 <strong>Wallet-Linked Repos</strong> — Every repo requires a Solana wallet</li>
+                            <li>✅ <strong>Verified Ownership</strong> — Prove you own the code</li>
+                            <li>💰 <strong>Direct Tips</strong> — Send SOL directly to developers</li>
+                            <li>🔍 <strong>Wallet Search</strong> — Find repos by wallet address</li>
+                            <li>⚡ <strong>Solana Native</strong> — Built for the trenches</li>
+                        </ul>
+
+                        <h2>Contract Address</h2>
+                        <pre><code>8FTJDrnqgHBFw24MRPZyfW6eqxDH8jpra5zYQYLdkwkb</code></pre>
+                        
+                        <h2>Quick Start</h2>
+                        <pre><code>git clone https://trenchhub.com/TrenchHub/$TrenchHub.git
+cd $TrenchHub
+npm install
+npm run dev</code></pre>
+
+                        <h2>Contributing</h2>
+                        <p>We welcome contributions from fellow trench warriors. Fork the repo, make your changes, and submit a PR.</p>
+                        
+                        <h2>License</h2>
+                        <p>MIT License — Use freely, build boldly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="repo-sidebar">
+                <div class="sidebar-section">
+                    <h3>About</h3>
+                    <p>The official TrenchHub repository - Code in the trenches 🪖</p>
+                    <div class="sidebar-links">
+                        <a href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg> trenchhub.com</a>
+                    </div>
+                    <div class="sidebar-topics">
+                        <span class="topic">solana</span>
+                        <span class="topic">web3</span>
+                        <span class="topic">crypto</span>
+                        <span class="topic">defi</span>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Releases</h3>
+                    <a href="#" class="release-link">
+                        <span class="release-tag">v1.0.0</span>
+                        <span class="release-label">Latest</span>
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Contributors</h3>
+                    <div class="contributors">
+                        <div class="contributor-avatar">T</div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Languages</h3>
+                    <div class="language-bar">
+                        <div class="lang-segment typescript" style="width: 68%"></div>
+                        <div class="lang-segment rust" style="width: 22%"></div>
+                        <div class="lang-segment javascript" style="width: 10%"></div>
+                    </div>
+                    <div class="language-list">
+                        <span><span class="lang-dot typescript"></span> TypeScript 68%</span>
+                        <span><span class="lang-dot rust"></span> Rust 22%</span>
+                        <span><span class="lang-dot javascript"></span> JavaScript 10%</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Explore Page -->
+    <main class="page" id="page-explore">
+        <div class="page-container">
+            <h1>Explore Repositories</h1>
+            <div class="filters">
+                <select class="filter-select">
+                    <option>All languages</option>
+                    <option>Rust</option>
+                    <option>TypeScript</option>
+                    <option>Python</option>
+                    <option>Go</option>
+                </select>
+                <select class="filter-select">
+                    <option>Sort: Most stars</option>
+                    <option>Sort: Recently updated</option>
+                    <option>Sort: Most forks</option>
+                </select>
+            </div>
+            <div class="repo-list">
+                <div class="repo-list-item" onclick="showPage('repo-trenchhub')" style="cursor: pointer;">
+                    <div class="repo-list-main">
+                        <h3><a href="#" onclick="showPage('repo-trenchhub'); event.stopPropagation();">TrenchHub / $TrenchHub</a></h3>
+                        <p>The official TrenchHub repository - Code in the trenches 🪖</p>
+                        <div class="repo-meta">
+                            <span class="repo-lang"><span class="lang-dot typescript"></span>TypeScript</span>
+                            <span>Updated 2 days ago</span>
+                        </div>
+                    </div>
+                    <div class="repo-list-side">
+                        <span class="repo-stars">⭐ 1,247</span>
+                        <span class="repo-wallet">◎ 8FTJ...wkb</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Page -->
+    <main class="page" id="page-profile">
+        <div class="profile-container">
+            <aside class="profile-sidebar">
+                <div class="profile-avatar">
+                    <span id="profile-avatar-letter">T</span>
+                </div>
+                <h2 id="profile-name">trenchoor</h2>
+                <p class="profile-bio">Building in the trenches 🔥</p>
+                <div class="profile-wallet">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    <span id="profile-wallet-display">Not connected</span>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <strong>12</strong>
+                        <span>repos</span>
+                    </div>
+                    <div class="profile-stat">
+                        <strong>48</strong>
+                        <span>stars</span>
+                    </div>
+                    <div class="profile-stat">
+                        <strong>156</strong>
+                        <span>followers</span>
+                    </div>
+                </div>
+            </aside>
+            <div class="profile-main">
+                <div class="profile-tabs">
+                    <button class="tab active">Repositories</button>
+                    <button class="tab">Stars</button>
+                    <button class="tab">Activity</button>
+                </div>
+                <div class="profile-repos" id="user-repos">
+                    <p class="empty-state">No repositories yet. <a href="#" onclick="showModal('new-repo')">Create one</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Repos Page -->
+    <main class="page" id="page-repos">
+        <div class="page-container">
+            <div class="page-header">
+                <h1>Your Repositories</h1>
+                <button class="btn btn-primary" onclick="showModal('new-repo')">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                    </svg>
+                    New repository
+                </button>
+            </div>
+            <div class="repo-list" id="my-repos-list">
+                <p class="empty-state">No repositories yet</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('login')">&times;</button>
+            <div class="modal-header">
+                <img src="logo.png" alt="TrenchHub" class="modal-logo">
+                <h2>Sign in to TrenchHub</h2>
+            </div>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Username or email</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Sign in</button>
+            </form>
+            <p class="modal-footer">
+                New to TrenchHub? <a href="#" onclick="switchModal('login', 'signup')">Create an account</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="modal-signup">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('signup')">&times;</button>
+            <div class="modal-header">
+                <img src="logo.png" alt="TrenchHub" class="modal-logo">
+                <h2>Join TrenchHub</h2>
+            </div>
+            <form onsubmit="signup(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="signup-username" required placeholder="trenchoor">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="signup-email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>
+                        Solana Wallet Address
+                        <span class="required-badge">Required</span>
+                    </label>
+                    <input type="text" id="signup-wallet" required placeholder="Enter your SOL wallet address">
+                    <span class="form-hint">Your wallet verifies your identity on TrenchHub</span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create account</button>
+            </form>
+            <p class="modal-footer">
+                Already have an account? <a href="#" onclick="switchModal('signup', 'login')">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- New Repo Modal -->
+    <div class="modal-overlay" id="modal-new-repo">
+        <div class="modal modal-lg">
+            <button class="modal-close" onclick="closeModal('new-repo')">&times;</button>
+            <div class="modal-header">
+                <h2>Create a new repository</h2>
+                <p>A repository contains all project files, including the revision history.</p>
+            </div>
+            <form onsubmit="createRepo(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Owner</label>
+                        <select id="repo-owner">
+                            <option id="repo-owner-option">trenchoor</option>
+                        </select>
+                    </div>
+                    <span class="form-separator">/</span>
+                    <div class="form-group flex-grow">
+                        <label>Repository name</label>
+                        <input type="text" id="repo-name" required placeholder="my-awesome-project">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description <span class="optional">(optional)</span></label>
+                    <input type="text" id="repo-desc" placeholder="Short description of your project">
+                </div>
+                <div class="form-group">
+                    <label>
+                        Solana Wallet Address
+                        <span class="required-badge">Required</span>
+                    </label>
+                    <input type="text" id="repo-wallet" required placeholder="Enter SOL wallet for this repo">
+                    <span class="form-hint">Link a wallet to receive tips and verify ownership</span>
+                </div>
+                <div class="form-group">
+                    <label>Visibility</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="public" checked>
+                            <div class="radio-content">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                <div>
+                                    <strong>Public</strong>
+                                    <span>Anyone can see this repository</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="visibility" value="private">
+                            <div class="radio-content">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                                </svg>
+                                <div>
+                                    <strong>Private</strong>
+                                    <span>Only you can see this repository</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="repo-readme">
+                        <span>Add a README file</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create repository</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- File Viewer Modal -->
+    <div class="modal-overlay" id="modal-file-viewer">
+        <div class="modal modal-code">
+            <button class="modal-close" onclick="closeModal('file-viewer')">&times;</button>
+            <div class="file-viewer-header">
+                <div class="file-path" id="file-viewer-path">
+                    <a href="#" onclick="goToRoot()">$TrenchHub</a>
+                    <span>/</span>
+                    <span id="file-viewer-name"></span>
+                </div>
+                <div class="file-viewer-actions">
+                    <button class="btn btn-secondary btn-sm" onclick="copyFileContent()">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        Copy
+                    </button>
+                    <button class="btn btn-secondary btn-sm">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        Raw
+                    </button>
+                </div>
+            </div>
+            <div class="file-viewer-info">
+                <span id="file-lines-count">0 lines</span>
+                <span id="file-size">0 Bytes</span>
+            </div>
+            <div class="code-container">
+                <div class="line-numbers" id="line-numbers"></div>
+                <pre class="code-content" id="code-content"></pre>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.png" alt="TrenchHub" class="footer-logo-img">
+                <span>TrenchHub</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Docs</a>
+                <a href="#">API</a>
+                <a href="#">Status</a>
+            </div>
+            <div class="footer-copy">© 2026 TrenchHub, Inc.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
